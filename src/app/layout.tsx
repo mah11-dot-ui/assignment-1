@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -25,9 +21,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="">
+        <div className="flex justify-between items-center bg-blue-500 py-5 px-10 w-full mx-auto text-white mb-10">
+          <div className="logo">
+            <Link className="text-2xl font-bold" href="/">Mahmood Hassan</Link>
+          </div>
+          <div className="links">
+            <Link className="mr-4" href="/">Home</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+        </div>
+        {children}
+      </body>
     </html>
   );
 }
